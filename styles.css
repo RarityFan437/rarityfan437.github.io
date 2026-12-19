@@ -1,0 +1,72 @@
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #0e1218;
+}
+
+.main-block {
+  width: 400px;
+  height: 300px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  color: pink;
+}
+
+.main-block-title {
+  display: flex;
+  justify-content: center;
+  text-align: center;
+
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin: 25px;
+}
+
+.main-block-about {
+  display: flex;
+  justify-content: center;
+  text-align: center;
+
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: white;
+}
+
+.main-block-links {
+  margin: 25px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  text-align: center;
+  gap: 20px
+}
+
+.button-link {
+  display: inline-flex;
+  align-items: center; 
+  gap: 5px;
+  padding: 10px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  color: #e2e8f0;
+  background-color: #1c2430;
+  border: 2px solid #2a3647;
+  border-radius: 12px;
+}
+
+.social-icon {
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  box-sizing: border-box;
+  color: #e2e8f0;
+}
