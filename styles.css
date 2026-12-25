@@ -1,72 +1,290 @@
-body {
-  margin: 0;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-color: #0e1218;
+* {
+  box-sizing: border-box;
 }
 
-.main-block {
-  width: 400px;
-  height: 300px;
-
+body {
+  margin: 0;
+  padding-top: 5.5rem;
+  padding-bottom: 4rem;
+  min-height: 100vh;
+  background-color: #0b0d14;
+  /* Лёгкий эффект звёздного неба как на фоне скриншота */
+  background-image: 
+    radial-gradient(1px 1px at 15% 20%, rgba(255, 255, 255, 0.35), transparent),
+    radial-gradient(1.5px 1.5px at 75% 12%, rgba(255, 255, 255, 0.25), transparent),
+    radial-gradient(1px 1px at 40% 35%, rgba(255, 255, 255, 0.3), transparent),
+    radial-gradient(1.5px 1.5px at 85% 45%, rgba(255, 255, 255, 0.2), transparent),
+    radial-gradient(1px 1px at 25% 60%, rgba(255, 255, 255, 0.25), transparent);
+  background-size: 600px 600px;
+  color: #f8fafc;
+  font-family: 'Montserrat', sans-serif;
   display: flex;
-  justify-content: center;
-  align-items: center;
   flex-direction: column;
-  color: pink;
+  align-items: center;
+}
+
+/* Фиксированная верхняя панель */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background-color: rgba(11, 13, 20, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hat {
+  margin: 0 auto;
+  max-width: 72rem;
+  height: 3.5rem;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.main-page {
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.nav-item {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #9ca3af;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.nav-item:hover {
+  color: #ffffff;
+}
+
+/* Контейнер страницы */
+.container {
+  width: 100%;
+  max-width: 44rem;
+  padding: 0 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Главный Hero-блок */
+.main-block {
+  width: 100%;
+  padding: 2rem 0 2.5rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
 .main-block-title {
-  display: flex;
-  justify-content: center;
-  text-align: center;
-
-  font-family: 'Montserrat', sans-serif;
-  font-size: 2rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  margin: 25px;
+  margin: 0 0 0.75rem 0;
+  font-size: 3rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.02em;
 }
 
 .main-block-about {
-  display: flex;
-  justify-content: center;
-  text-align: center;
-
-  font-family: 'Montserrat', sans-serif;
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: white;
+  margin: 0 0 1.75rem 0;
+  font-size: 1rem;
+  font-weight: 400;
+  color: #9ca3af;
+  max-width: 32rem;
+  line-height: 1.5;
 }
 
-.main-block-links {
-  margin: 25px;
+/* Плашка статистики (как на скриншоте) */
+.stats-card {
   display: flex;
-  flex-direction: row;
+  align-items: center;
   justify-content: center;
-  text-align: center;
-  gap: 20px
+  gap: 1.5rem;
+  padding: 1rem 2rem;
+  margin-bottom: 1.75rem;
+  background-color: rgba(24, 27, 38, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.75rem;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: #9ca3af;
+  margin-top: 0.2rem;
+}
+
+.stat-divider {
+  width: 1px;
+  height: 2rem;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Кнопки */
+.main-block-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
 }
 
 .button-link {
   display: inline-flex;
-  align-items: center; 
-  gap: 5px;
-  padding: 10px;
-  font-family: 'Montserrat', sans-serif;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.25rem;
   font-weight: 600;
-  font-size: 1rem;
-  color: #e2e8f0;
-  background-color: #1c2430;
-  border: 2px solid #2a3647;
-  border-radius: 12px;
+  font-size: 0.9rem;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  transition: all 0.15s ease;
+  background-color: #181b26;
+  color: #f3f4f6;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.button-link:hover {
+  background-color: #222634;
+  border-color: rgba(255, 255, 255, 0.2);
 }
 
 .social-icon {
-  height: 100%;
-  aspect-ratio: 1 / 1;
-  box-sizing: border-box;
-  color: #e2e8f0;
+  width: 1.1rem;
+  height: 1.1rem;
+  flex-shrink: 0;
+}
+
+/* Карточка новостей (стиль Recent Changes) */
+.secondary-block {
+  width: 100%;
+}
+
+.secondary-block-news {
+  padding: 1.5rem;
+  background-color: rgba(20, 23, 33, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.85rem;
+}
+
+.news-header {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.news-header-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.5rem;
+  background-color: rgba(196, 181, 253, 0.15);
+  color: #c4b5fd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.news-header-text {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.news-header-sub {
+  margin: 0.15rem 0 0 0;
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+/* Строки новостей */
+.news-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.news-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.news-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.news-date-col {
+  width: 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.date-day {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.date-month {
+  font-size: 0.7rem;
+  color: #9ca3af;
+}
+
+.news-content-col {
+  flex: 1;
+}
+
+.news-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.news-text {
+  font-size: 0.8rem;
+  color: #9ca3af;
+  margin-top: 0.2rem;
+}
+
+/* Мини-бейдж справа (как "+ New" на скриншоте) */
+.news-badge {
+  padding: 0.25rem 0.6rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  border-radius: 999px;
+  background-color: rgba(196, 181, 253, 0.15);
+  color: #c4b5fd;
+  border: 1px solid rgba(196, 181, 253, 0.25);
 }
